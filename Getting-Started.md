@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide takes you from a fresh install to a running Claude Code session in roughly five minutes. It assumes you've followed [[Installation]] and that `maestro --version` prints something sensible.
+This guide takes you from a fresh install to a running agent session in roughly five minutes. It assumes you've followed [[Installation]] and that `maestro --version` prints something sensible. The examples below use the default Claude provider; switch with `--agent <id>` once you've configured another (see [[Multi-Agent Providers]]).
 
 ## 1. Initialize the config
 
@@ -10,7 +10,9 @@ From the root of the project you want Maestro to drive:
 maestro init
 ```
 
-This auto-detects your project's tech stack and writes a `maestro.toml` with sensible `build_command`, `test_command`, and `run_command` defaults. Detection covers Rust (`Cargo.toml`), Node (`package.json`), Python (`pyproject.toml` / `requirements.txt` / `setup.py`), and Go (`go.mod`). Polyglot repos have all detected stacks recorded under `languages`; the first one in canonical order (Rust → Node → Python → Go) drives the active command defaults.
+This is **interactive** as of v0.24.0 — Maestro auto-detects your project's tech stack and your git remote, then prompts to confirm the provider (GitHub or Azure DevOps). Pass `--non-interactive` to take GitHub defaults without prompts (suitable for CI).
+
+`init` writes a `maestro.toml` with sensible `build_command`, `test_command`, and `run_command` defaults. Detection covers Rust (`Cargo.toml`), Node (`package.json`), Python (`pyproject.toml` / `requirements.txt` / `setup.py`), and Go (`go.mod`). Polyglot repos have all detected stacks recorded under `languages`; the first one in canonical order (Rust → Node → Python → Go) drives the active command defaults.
 
 If `maestro.toml` already exists and you've added new stack markers since (e.g. dropped a `package.json` next to your `Cargo.toml`):
 
@@ -31,7 +33,7 @@ The doctor report covers:
 - `gh installed` and `gh auth` — required for the default GitHub provider.
 - `git installed`, `git user config`, `git remote` — required for worktree isolation and PR creation.
 - `config exists` — checks `maestro.toml` is parseable.
-- `claude cli` — required for spawning sessions.
+- **Configured agent providers** — every enabled provider in `[agents]` is validated (CLI on `PATH` for subprocess providers; endpoint reachability + auth for HTTP providers). See [[Multi-Agent Providers]].
 - `gh repo accessible` — confirms the configured repo is reachable.
 - (When `[provider] kind = "azure_devops"`) `az cli` and `az identity` checks.
 
@@ -43,7 +45,13 @@ A `FAIL` on a required check blocks `maestro run`. Use `--skip-doctor` only when
 maestro run --prompt "Explain what src/session/manager.rs does in one paragraph."
 ```
 
-This launches a single Claude Code session, parses its `stream-json` output line-by-line, and renders progress in a ratatui TUI. Watch the activity log for tool calls; the right pane shows token spend in real time. When the session completes it transitions through `GATES_RUNNING` (running [[Completion Gates|Feature-Completion-Gates]]) and either `COMPLETED` or `NEEDS_REVIEW`.
+This launches a single agent session using the default provider (Claude unless you've changed `[agents].default`), parses its streaming output line-by-line, and renders progress in a ratatui TUI. Watch the activity log for tool calls; the right pane shows token spend in real time. When the session completes it transitions through `GATES_RUNNING` (running [[Completion Gates|Feature-Completion-Gates]]) and either `COMPLETED` or `NEEDS_REVIEW`.
+
+Switch provider per session with `--agent`:
+
+```bash
+maestro run --agent ollama --prompt "Summarize the README in three bullets."
+```
 
 ## 4. Your first session — issue mode
 

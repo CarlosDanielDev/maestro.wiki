@@ -4,7 +4,21 @@ Maestro is configured through a single file at the project root: `maestro.toml`.
 
 The canonical schema lives in [`src/config.rs`](https://github.com/CarlosDanielDev/maestro/blob/main/src/config.rs). Whenever this page disagrees with that file, the file wins — please open an issue.
 
-> Quick links: [[Architecture]] · [[Getting-Started|Getting Started]] · [[CLI-Reference|CLI Reference]] · [[Features-Index|Features Index]]
+> Quick links: [[Architecture]] · [[Getting-Started|Getting Started]] · [[CLI-Reference|CLI Reference]] · [[Features-Index|Features Index]] · [[Multi-Agent Providers]] · [[Team Orchestration]] · [[Migration Notes]]
+
+---
+
+## What's new since v0.16
+
+A few sections were added or changed materially between v0.16 and v0.28; this page documents the full schema, but if you only want the delta:
+
+- **`[agents]`** — new in v0.25.0. Replaces the implicit "Claude only" assumption with explicit per-provider configuration. Subprocess (`claude`, `codex`, `qwen`, `opencode`) and HTTP (`ollama`, `minimax`) variants. See [[Multi-Agent Providers]] for the picker.
+- **`views.agent_graph_enabled`** — flipped to `true` by default in v0.26.0. A startup migration backfills the key into older files. Toggle with `[g]` at runtime.
+- **`experimental.azure_devops`** — retired in v0.24.0. Stable by default; any legacy `[experimental] azure_devops = true` is harmless and can be deleted.
+- **`MaestroState.version`** — new explicit `version: u32` field in `maestro-state.json`. Legacy files (no `version` key) auto-migrate to `0` then `1` on first load — structural no-op, no manual action.
+- **Team preset paths** — `~/.config/maestro/maestro/teams/` (user tier) and `<repo>/.maestro/teams/` (project tier). See [[Team Orchestration]].
+
+See [[Migration Notes]] for the full migration cheat sheet.
 
 ---
 
@@ -579,7 +593,7 @@ Cross-reference: [[Feature-Plugin-System]].
 
 ---
 
-## Discrepancy ledger (post-v0.16.1)
+## Discrepancy ledger (post-v0.28.0)
 
 For maintainers and reviewers — known doc/code mismatches captured while writing this page:
 
@@ -596,7 +610,7 @@ For maintainers and reviewers — known doc/code mismatches captured while writi
 
 ## Full example
 
-The file below is the working `maestro.toml` shipped with this repository at v0.16.1. Use it as a starting point.
+The file below is a working `maestro.toml` shipped with this repository (snapshot as of v0.28.0). Use it as a starting point. For the multi-agent `[agents]` table, see [[Multi-Agent Providers]]. For team preset paths (`~/.config/maestro/maestro/teams/` and `<repo>/.maestro/teams/`), see [[Team Orchestration]].
 
 > **Read before copying.** This example sets `[sessions] permission_mode = "bypassPermissions"`, which is only safe because every maestro session in this repo runs in an isolated git worktree (see [[Feature-Bypass-Review-Mode]]). If you copy this file into a project that does NOT use worktree isolation, change `permission_mode` to `"default"` first. The same applies to `[provider] auto_merge` and `[gates.ci_auto_fix] enabled` — review each before keeping the value.
 

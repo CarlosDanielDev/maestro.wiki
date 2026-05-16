@@ -6,11 +6,18 @@
 - [[CLI Reference]]
 - [[Keyboard Shortcuts]]
 - [[Configuration Reference]]
+- [[Migration Notes]]
 
 **Architecture**
 
 - [[Architecture]]
 - [[Contributing]]
+- [[Template Sync Engine]]
+
+**Multi-Agent & Teams**
+
+- [[Multi-Agent Providers]]
+- [[Team Orchestration]]
 
 **Features**
 

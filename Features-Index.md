@@ -2,12 +2,18 @@
 
 Maestro is a collection of cooperating capabilities. This page is the hub: each entry links to a dedicated guide that goes deeper into when to use it, how to configure it, and where it lives in the codebase.
 
+## Multi-agent runtime
+
+- [[Multi-Agent Providers]] — pick between Claude (default), Codex, Qwen, OpenCode, Ollama, and MiniMax. Subprocess vs HTTP transport.
+- [[Team Orchestration]] — multi-agent teams with five built-in presets, three-tier resolution, L1/L2/L3 scheduler, headless `--yes` for CI.
+- [[Template Sync Engine]] — canonical command specs, per-provider rendering, CI drift detection.
+
 ## Core orchestration
 
 - [[Sessions and Pool|Feature-Sessions-and-Pool]] — process spawning, queue promotion, worktree isolation, lifecycle.
-- [[TUI Dashboard|Feature-TUI-Dashboard]] — the panes, the F-key bar, the activity log.
+- [[TUI Dashboard|Feature-TUI-Dashboard]] — the panes, the F-key bar, the activity log, agent-graph view (default-on since v0.26.0).
 - [[Home and Landing Screens|Feature-Home-and-Landing-Screens]] — the idle dashboard you see when you launch `maestro` with no args.
-- [[Mode System|Feature-Mode-System]] — built-in and custom session modes (orchestrator, vibe, review).
+- [[Mode System|Feature-Mode-System]] — built-in and custom session modes (orchestrator, vibe, review). Coexists with the newer team presets; see [[Team Orchestration]].
 
 ## Issue & milestone workflow
 

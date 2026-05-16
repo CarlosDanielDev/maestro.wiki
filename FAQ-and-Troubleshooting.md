@@ -4,16 +4,24 @@ Common problems and how to debug them. If your situation isn't here, open an [is
 
 ## Setup
 
-### `maestro doctor` says `claude` not found
+### `maestro doctor` says my agent provider is missing
 
-Maestro needs the Claude Code CLI installed and on `PATH`. Install it from [claude.ai/claude-code](https://claude.ai/claude-code), then verify:
+Maestro is multi-agent as of v0.25.0. The doctor row depends on which provider is enabled in `[agents]`:
 
-```bash
-which claude
-claude --version
-```
+- **Subprocess providers** (`claude`, `codex`, `qwen`, `opencode`): the named CLI must be on `PATH`. For Claude, install from [claude.ai/claude-code](https://claude.ai/claude-code), then verify with `which claude` and `claude --version`. Same pattern for the others.
+- **HTTP providers** (`ollama`, `minimax`): the configured `base_url` must be reachable and the auth env var (`MINIMAX_API_KEY` for MiniMax, none for local Ollama) must be set.
 
-If `which claude` returns nothing but you've installed it, the binary isn't on the shell `PATH` Maestro inherits. Add the install directory to `PATH` in your shell rc file, restart the shell, and re-run `maestro doctor`.
+If `which <cli>` returns nothing after install, the binary isn't on the shell `PATH` Maestro inherits — add the install directory to `PATH` in your shell rc file, restart the shell, and re-run `maestro doctor`. See [[Multi-Agent Providers]] for per-provider install pointers.
+
+### My Ollama / MiniMax agent fails to start
+
+These are HTTP providers and don't go through a CLI. Check:
+
+1. `base_url` in `[agents.<id>]` is reachable (`curl -sS $BASE_URL/v1/models` for an OpenAI-compatible endpoint).
+2. For MiniMax, the env var named in `api_key_env` is exported and non-empty.
+3. The configured `model` exists on the endpoint (`ollama list` locally; the MiniMax dashboard for cloud).
+
+When a session-launched template fails to inject, check [[Template Sync Engine]] § "HTTP-provider runtime injection".
 
 ### `gh` failing with auth errors
 

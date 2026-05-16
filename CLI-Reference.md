@@ -18,15 +18,16 @@ Run `maestro --help` for the abbreviated flag list, `maestro <subcommand> --help
 
 ## `maestro run`
 
-Spawn one or more Claude Code sessions, either from a free-text prompt, from GitHub issue numbers, or from a whole milestone.
+Spawn one or more agent sessions, either from a free-text prompt, from issue numbers, or from a whole milestone. The default provider is Claude unless `[agents].default` says otherwise — switch per-run with `--agent`.
 
 | Flag | Short | Type | Default | Description |
 |------|-------|------|---------|-------------|
-| `--prompt` | `-p` | string | — | Free-text prompt sent to Claude. Mutually informative with `--issue`/`--milestone`. |
+| `--prompt` | `-p` | string | — | Free-text prompt sent to the active agent provider. Mutually informative with `--issue`/`--milestone`. |
 | `--issue` | `-i` | string | — | Comma-separated issue numbers (e.g., `--issue 42,43,44`). |
-| `--milestone` | `-M` | string | — | Milestone name; fetches every open issue in it. |
-| `--model` | `-m` | string | from config | Override the configured model (`opus`, `sonnet`, `haiku`). |
-| `--mode` | — | string | from config | Session mode (`orchestrator`, `vibe`, `review`, or any custom mode declared in `[modes]`). |
+| `--milestone` | `-M` | string | — | Milestone (or AzDO iteration) name; fetches every open issue in it. |
+| `--agent` | — | string | from `[agents].default` | Agent provider id to drive this run — one of the configured `[agents.<id>]` entries (e.g. `claude`, `codex`, `qwen`, `opencode`, `ollama`, `minimax`). See [[Multi-Agent Providers]]. |
+| `--model` | `-m` | string | from config | Override the configured model (provider-specific — e.g. `opus`/`sonnet`/`haiku` for Claude, `qwen2.5-coder:7b` for Ollama). |
+| `--mode` | — | string | from config | Session mode (`orchestrator`, `vibe`, `review`, or any custom mode declared in `[modes]`). New work should prefer [[Team Orchestration]] presets. |
 | `--max-concurrent` | — | int | from config | Override `[sessions] max_concurrent`. |
 | `--resume` | — | flag | `false` | Resume from previously persisted state after a crash. |
 | `--skip-doctor` | — | flag | `false` | Skip preflight `doctor` checks (faster startup, less safety). |
@@ -78,6 +79,35 @@ maestro cost
 ```
 
 See [[Feature-Cost-and-Token-Dashboards]] for the live in-TUI equivalent.
+
+## `maestro team`
+
+Multi-agent team orchestration (v0.26.0+). Composes implementer + reviewer + docs (and other roles) under one coordination primitive. See [[Team Orchestration]] for the narrative.
+
+| Subcommand | Purpose |
+|------------|---------|
+| `maestro team list [--json]` | List all resolved presets across the three tiers (built-in → user → project). |
+| `maestro team new <name> --extends <parent> [--implementer <id>] [--reviewer <id>] [--docs <id>] [--tier user\|project]` | Create a new preset extending an existing one. Writes to `~/.config/maestro/maestro/teams/<name>.toml` (user tier) or `<repo>/.maestro/teams/<name>.toml` (project tier). |
+| `maestro team explain <name> [--json]` | Resolve and print the bindings (primitive, agent per role, mode, fallback). |
+| `maestro team manage --list` | List user-tier presets with on-disk paths. |
+| `maestro team launch <preset> --issue <N> [--yes]` | Launch a preset against an issue. `--yes` runs headless (no prompts; exits non-zero on any issue failure — ideal for CI). |
+
+```
+maestro team launch default-coder --issue 42 --yes
+```
+
+## `maestro sync-templates`
+
+Render canonical slash-command specs from `.maestro/templates/` into per-provider directories (v0.28.0+). See [[Template Sync Engine]].
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--check` | `false` | Verify rendered outputs match what the canonical sources would produce. Non-zero exit on drift; CI uses this. |
+
+```
+maestro sync-templates           # regenerate
+maestro sync-templates --check   # CI drift check
+```
 
 ## `maestro init`
 

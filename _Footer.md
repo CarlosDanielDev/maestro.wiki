@@ -1,1 +1,1 @@
-Maestro v0.16.1+ · [GitHub](https://github.com/CarlosDanielDev/maestro) · [Releases](https://github.com/CarlosDanielDev/maestro/releases) · [Issues](https://github.com/CarlosDanielDev/maestro/issues) · MIT License
+Maestro v0.28.0+ · [GitHub](https://github.com/CarlosDanielDev/maestro) · [Releases](https://github.com/CarlosDanielDev/maestro/releases) · [Issues](https://github.com/CarlosDanielDev/maestro/issues) · MIT License

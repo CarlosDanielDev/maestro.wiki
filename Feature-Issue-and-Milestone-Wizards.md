@@ -4,8 +4,10 @@
 
 Two interactive multi-step TUI flows for *creating* well-formed work items without leaving the terminal:
 
-- The **issue wizard** walks you through every required Definition-of-Ready field — Title, Overview, Expected Behavior, Acceptance Criteria, Files to Modify, Test Hints, plus bug-specific Current Behavior and Steps to Reproduce — and posts the result via `gh issue create`.
-- The **milestone wizard** plans a whole milestone from a one-line goal: it asks Claude to propose issues with dependencies, lets you accept, edit, or reject each one, then materialises the accepted plan as a milestone plus issues with the dependency graph wired up.
+- The **issue wizard** walks you through every required Definition-of-Ready field — Title, Overview, Expected Behavior, Acceptance Criteria, Files to Modify, Test Hints, plus bug-specific Current Behavior and Steps to Reproduce — and posts the result via the active VCS provider (`gh issue create` for GitHub, `az boards work-item create` for Azure DevOps).
+- The **milestone wizard** plans a whole milestone (or Azure DevOps iteration) from a one-line goal: it asks the configured agent to propose issues with dependencies, lets you accept, edit, or reject each one, then materialises the accepted plan as a milestone/iteration plus issues with the dependency graph wired up.
+
+> **Wizard label polymorphism (v0.24.0, #470).** Labels adapt to the active VCS provider — GitHub flows say "Milestone", Azure DevOps flows say "Iteration". The adapt-pipeline materializer (#469) routes through the right primitive (milestone vs iteration-path) based on `ProviderKind`. See [[Feature Multi-Provider GitHub and Azure|Feature-Multi-Provider-GitHub-Azure]].
 
 Both wizards write back to GitHub through the same provider abstraction the rest of maestro uses, so issues created here are immediately runnable via [[Feature Issue Browser|Feature-Issue-Browser]].
 

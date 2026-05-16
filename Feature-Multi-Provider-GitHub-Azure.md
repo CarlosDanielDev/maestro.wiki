@@ -2,7 +2,11 @@
 
 ## What it is
 
-Maestro shells out to whichever code-hosting CLI matches the project's git remote. A single `GitHubClient` trait — defined in [src/provider/github/client.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/provider/github/client.rs) — is implemented by both `GhCliClient` (uses the [`gh`](https://cli.github.com) CLI) and `AzDevOpsClient` (uses [`az`](https://learn.microsoft.com/cli/azure/) with the DevOps extension). The provider is auto-detected from the git remote URL and can be overridden in `maestro.toml`.
+Maestro shells out to whichever code-hosting CLI matches the project's git remote. A single `RepoProvider` trait — defined in [src/provider/mod.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/provider/mod.rs) (renamed from `GitHubClient` in v0.22.0) — is implemented by both `GhCliClient` (uses the [`gh`](https://cli.github.com) CLI) and `AzDevOpsClient` (uses [`az`](https://learn.microsoft.com/cli/azure/) with the DevOps extension). The provider is auto-detected from the git remote URL and can be overridden in `maestro.toml`.
+
+> **Heads-up.** This page is about VCS providers (GitHub vs Azure DevOps). For **AI agent providers** (Claude vs Codex vs Qwen vs OpenCode vs Ollama vs MiniMax) see [[Multi-Agent Providers]]. The two concerns are independent — any AI provider can drive sessions against any VCS provider.
+
+Azure DevOps is **stable by default** as of v0.24.0 (#471). The legacy `experimental.azure_devops` startup gate has been retired — if your `maestro.toml` still sets it, the key is harmless and can be deleted. Wizard labels now adapt to the active VCS provider (Iteration vs Milestone) per #470, and the adapt-pipeline materializer routes through iteration paths or milestones depending on `ProviderKind` (#469).
 
 The factory and detector live in [src/provider/mod.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/provider/mod.rs); the provider kind enum is in [src/provider/types.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/provider/types.rs).
 

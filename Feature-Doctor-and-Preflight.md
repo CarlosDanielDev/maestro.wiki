@@ -2,7 +2,7 @@
 
 ## What it is
 
-`maestro doctor` runs a battery of preflight checks before maestro spends API credits or spawns sessions. It verifies that the host CLIs (`claude`, `gh`/`az`, `git`) are installed and authenticated, that a git remote is set, and that `maestro.toml` is present and parseable. The same battery runs automatically at the start of `maestro run` (skippable with `--skip-doctor`).
+`maestro doctor` runs a battery of preflight checks before maestro spends API credits or spawns sessions. It verifies that the host CLIs (`gh`/`az`, `git`) are installed and authenticated, that **every enabled agent provider** is reachable (CLIs on `PATH` for subprocess providers; endpoint + auth for HTTP providers), that a git remote is set, and that `maestro.toml` is present and parseable. The same battery runs automatically at the start of `maestro run` (skippable with `--skip-doctor`). Multi-agent validation was added in v0.25.0 (#550).
 
 Checks live in [src/doctor.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/doctor.rs); the CLI subcommand wrapper is in [src/commands/doctor.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/commands/doctor.rs).
 
@@ -31,7 +31,7 @@ The default check list:
 | `git user config` | Required | `user.name` and `user.email` are set |
 | `git remote` | Required | The repo has at least one remote |
 | `maestro.toml present` | Required | A parseable config file exists in the repo root |
-| `claude CLI` | Required | The `claude` binary is on `PATH` |
+| `agent <id>` | Required, per enabled provider in `[agents]` | Subprocess provider CLI on `PATH` (e.g. `claude`, `codex`, `qwen`, `opencode`) or HTTP provider endpoint reachable + auth env var set (e.g. Ollama, MiniMax). One row per enabled provider; see [[Multi-Agent Providers]] |
 | `gh repo accessible` | Required (only if `gh auth` passed) | `gh repo view` succeeds for the current repo |
 
 Azure DevOps repos add two more (only when `[provider] kind = "azure_devops"`):

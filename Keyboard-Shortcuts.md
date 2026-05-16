@@ -18,6 +18,7 @@ These keys are always handled, regardless of which screen is active.
 | `Shift+Q` | Open the TurboQuant A/B savings dashboard. |
 | `Shift+C` | Open the auto-review concerns panel when one is pending. |
 | `Ctrl+B` | Toggle bypass-review mode (opens the safety overlay first). |
+| `[g]` | Toggle the agent-graph view (default-on since v0.26.0) vs. the legacy panel layout. See [[Feature TUI Dashboard|Feature-TUI-Dashboard]]. |
 
 See [[Feature-TurboQuant-Compression]] and [[Feature-Bypass-Review-Mode]].
 

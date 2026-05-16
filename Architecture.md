@@ -1,6 +1,6 @@
 # Architecture
 
-This page is a layer-by-layer tour of how Maestro is built. It is grounded in the source tree at v0.16.1+ and links every layer back to the modules that implement it. For configuration knobs, see [[Configuration Reference]]. For dev workflow, see [[Contributing]].
+This page is a layer-by-layer tour of how Maestro is built. It is grounded in the source tree at v0.28.0+ and links every layer back to the modules that implement it. For configuration knobs, see [[Configuration Reference]]. For dev workflow, see [[Contributing]]. For the multi-agent runtime (subprocess vs HTTP transports), see [[Multi-Agent Providers]]; for the orchestration layer, see [[Team Orchestration]].
 
 ## High-level system
 

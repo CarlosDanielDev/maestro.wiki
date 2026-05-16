@@ -17,7 +17,7 @@ The subsystem lives in [src/updater/](https://github.com/CarlosDanielDev/maestro
 When the upgrade banner appears at the bottom of the TUI:
 
 ```text
- UPDATE  New version v0.16.2 available  [u]pgrade  [Esc] dismiss
+ UPDATE  New version v0.28.1 available  [u]pgrade  [Esc] dismiss
 ```
 
 Press `u`. The banner cycles through these states (modelled by `UpgradeState`):

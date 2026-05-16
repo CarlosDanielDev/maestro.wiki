@@ -38,6 +38,18 @@ The full guardrails document is [`docs/RUST-GUARDRAILS.md`](https://github.com/C
 3. **Unsafe is denied at the crate root.** Any new `unsafe` block needs an ADR, an inline `// SAFETY:` justification, an `#[allow(unsafe_code)]` annotation, and two reviewers.
 4. **Test discipline.** TDD where the harness allows it. Inline `#[cfg(test)] mod tests` for unit tests, [`src/integration_tests/`](https://github.com/CarlosDanielDev/maestro/blob/main/src/integration_tests) for in-crate integration, [`tests/`](https://github.com/CarlosDanielDev/maestro/blob/main/tests) for cargo integration. Trait-based fakes for IO. `insta` snapshots for TUI rendering.
 5. **Dependency hygiene.** MSRV is pinned, no version wildcards, license allow-list, `cargo deny` enforced in CI.
+
+## Canonical templates layer (v0.28.0+)
+
+Slash commands (`/implement`, `/pushup`, `/simplify`, etc.) are authored **once** in `.maestro/templates/` and rendered per-provider into `.claude/commands/*.md` (and equivalents) by `maestro sync-templates`. Rendered files carry an `AUTO-GENERATED` banner and must not be edited directly.
+
+```bash
+$EDITOR .maestro/templates/commands/implement.md   # canonical edit
+maestro sync-templates                              # re-render
+maestro sync-templates --check                      # what CI runs
+```
+
+CI rejects PRs with drift. See [[Template Sync Engine]] for the narrative or [`docs/templates.md`](https://github.com/CarlosDanielDev/maestro/blob/main/docs/templates.md) for the reference. The subagent registry source of truth is `.maestro/templates/manifest.toml` (`[[subagents]]`); add new agents there, not by hand in rendered files.
 6. **Style.** `rustfmt` and `clippy` are non-negotiable. Files target ≤ 400 lines (enforced by [`scripts/check-file-size.sh`](https://github.com/CarlosDanielDev/maestro/blob/main/scripts/check-file-size.sh); allowlisted exceptions live in `scripts/allowlist-large-files.txt` with a deadline).
 7. **Logging.** Use [`tracing`](https://docs.rs/tracing) instead of `println!` / `eprintln!`. The `tracing-subscriber` env-filter is wired in.
 8. **Architecture layers.** [`scripts/check-layers.sh`](https://github.com/CarlosDanielDev/maestro/blob/main/scripts/check-layers.sh) enforces module-boundary rules from [`scripts/architecture-layers.yml`](https://github.com/CarlosDanielDev/maestro/blob/main/scripts/architecture-layers.yml).

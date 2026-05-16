@@ -17,7 +17,7 @@ The review-comment format is a fenced ``` ```json maestro-review ... ``` ``` blo
 Two entry points:
 
 1. **In-session slash command** — inside a Claude session, type `/review <pr-number>`. It is parsed by [`SlashCommand::Review`](https://github.com/CarlosDanielDev/maestro/blob/main/src/commands/slash.rs) and dispatched to the review pipeline.
-2. **Auto-review on PR creation** — when a session transitions to `NEEDS_PR` and a PR is opened, [`run_review_cycle`](https://github.com/CarlosDanielDev/maestro/blob/main/src/review/auto_review.rs) is called automatically: it spawns `claude --print "/review <pr>"`, parses the response, posts the rendered comment with `gh pr comment`, and returns the parsed report to the TUI.
+2. **Auto-review on PR creation** — when a session transitions to `NEEDS_PR` and a PR is opened, [`run_review_cycle`](https://github.com/CarlosDanielDev/maestro/blob/main/src/review/auto_review.rs) is called automatically: it spawns the configured agent provider with `"/review <pr>"`, parses the response, posts the rendered comment with `gh pr comment`, and returns the parsed report to the TUI. With the default Claude provider this runs `claude --print "/review <pr>"`; other providers use their own transport.
 
 The PR Review screen (open from the home screen with `R`) shows a list of pending PRs, the selected PR's diff in the right pane, and the parsed concerns with severity badges (`critical` / `warning` / `suggestion`). Per-concern keys:
 
@@ -40,7 +40,7 @@ The review cycle tolerates a network drop on the comment-post step — the repor
 
 ## Caveats / known limits
 
-- The review pipeline shells out to `claude --print …`. With no `claude` on `PATH` the report is empty rather than absent, so the TUI shows "no concerns" — this is intentional so the rest of the pipeline keeps working.
+- The review pipeline shells out to the configured agent provider (Claude by default; see [[Multi-Agent Providers]]). If the provider is unavailable (CLI missing for subprocess providers, endpoint unreachable for HTTP providers) the report is empty rather than absent, so the TUI shows "no concerns" — this is intentional so the rest of the pipeline keeps working.
 - Only the v1 schema is recognised. Older fenced JSON blocks parse to an empty report.
 - Accepting a concern applies the fix in a git working directory; auto-accept across the entire report is the [[Feature Bypass Review Mode|Feature-Bypass-Review-Mode]] surface and carries safety implications.
 - Council roles are sequential, not parallel — a multi-reviewer pass is N times the wall-clock cost.

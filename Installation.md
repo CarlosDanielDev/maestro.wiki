@@ -5,12 +5,15 @@ Maestro ships as a single Rust binary. Choose one of three install paths and ver
 ## Requirements
 
 - **Rust 1.89+** — pinned in [Cargo.toml](https://github.com/CarlosDanielDev/maestro/blob/main/Cargo.toml) (`rust-version = "1.89"`). Earlier toolchains will not compile.
-- **[Claude Code CLI](https://claude.ai/claude-code)** (`claude`) — installed and on your `PATH`. Maestro spawns `claude --print --output-format stream-json …` for every session.
+- **At least one supported agent provider** — Maestro is multi-agent as of v0.25.0. Claude is the default, but any of the six providers will work:
+  - **Subprocess providers** (need a local CLI on `PATH`): [Claude Code](https://claude.ai/claude-code) (`claude`), Codex (`codex`), Qwen (`qwen`), OpenCode (`opencode`). The Claude subprocess provider continues to use `claude --print --output-format stream-json` internally.
+  - **HTTP providers** (need a reachable endpoint + credentials): Ollama (local `ollama serve`), MiniMax (cloud API).
+  See [[Multi-Agent Providers]] for the picker. Run `maestro doctor` to validate whatever you have installed.
 - **GitHub CLI** (`gh`) — required when using the GitHub provider (default). `gh auth login` once before running Maestro.
 - **Azure CLI** (`az`) — only required if you switch to the Azure DevOps provider (`[provider] kind = "azure_devops"`). Run `az login` first.
 - **macOS, Linux, or WSL.** Native Windows is not currently supported.
 
-Maestro shells out to `git`, `gh`, `az`, and `claude`. Network access is required for issue/PR operations.
+Maestro shells out to `git`, `gh`, `az`, and whichever agent CLIs you have configured. Network access is required for issue/PR operations and for HTTP agent providers.
 
 ## Homebrew (macOS and Linux)
 

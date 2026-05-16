@@ -4,6 +4,8 @@
 
 The TUI dashboard is the always-on terminal view that maestro presents while sessions are running. It is built with [ratatui](https://ratatui.rs) on top of [crossterm](https://crates.io/crates/crossterm), and renders in immediate-mode 60 times a second. Every panel reads from the same shared `App` state — there is no per-panel cache to keep in sync.
 
+**Agent graph view** is default-on as of v0.26.0 (#710) — `views.agent_graph_enabled = true` is the default, and a startup migration backfills the key into older `maestro.toml` files automatically. Press `[g]` to toggle between the agent-graph view and the legacy panel layout at runtime. The graph shows sessions as nodes with role-colored sprites (Orchestrator/Reviewer/Docs), animated pulses during subagent dispatches, and connected file nodes for active edits. See [[Migration Notes]] for the migration.
+
 ## When to use it
 
 - You launched `maestro run` (or any subcommand that promotes to dashboard mode) and want to watch the work.

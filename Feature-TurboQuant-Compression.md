@@ -2,7 +2,7 @@
 
 ## What it is
 
-TurboQuant is Maestro's experimental context-compression pipeline for long-running Claude sessions. It quantizes embedding vectors so the equivalent of a multi-megabyte context window survives at a fraction of the token cost. The pipeline combines **PolarQuant** (recursive polar-angle vector quantization) with a **QJL** (Quantized Johnson–Lindenstrauss) sign-bit residual sketch and an optional re-injection adapter that hands the compressed state back to a forked session. See [src/turboquant/mod.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/turboquant/mod.rs) for the pipeline header and [src/turboquant/types.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/turboquant/types.rs) for the public types.
+TurboQuant is Maestro's experimental context-compression pipeline for long-running agent sessions. It quantizes embedding vectors so the equivalent of a multi-megabyte context window survives at a fraction of the token cost. The pipeline combines **PolarQuant** (recursive polar-angle vector quantization) with a **QJL** (Quantized Johnson–Lindenstrauss) sign-bit residual sketch and an optional re-injection adapter that hands the compressed state back to a forked session. See [src/turboquant/mod.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/turboquant/mod.rs) for the pipeline header and [src/turboquant/types.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/turboquant/types.rs) for the public types.
 
 ## When to use it
 

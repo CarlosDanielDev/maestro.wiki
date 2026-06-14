@@ -65,7 +65,7 @@ Top-level session pool and Claude-CLI invocation policy.
 
 | Key | Type | Default | Description |
 |---|---|---|---|
-| `max_concurrent` | integer | `3` | Maximum parallel Claude sessions. |
+| `max_concurrent` | integer | `3` | Maximum parallel agent sessions. |
 | `stall_timeout_secs` | integer | `300` | Kill sessions that produce no output for this many seconds. |
 | `default_model` | string | `"opus"` | Default Claude model alias passed to `claude --model`. |
 | `default_mode` | string | `"orchestrator"` | Default mode (see `[modes]` below). |

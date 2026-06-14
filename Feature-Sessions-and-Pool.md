@@ -7,7 +7,7 @@ A *session* is one Claude Code subprocess working on a unit of input — a free-
 ## When to use it
 
 - You want to grind through several `maestro:ready`-labelled issues in parallel.
-- You want to see, pause, and kill long-running Claude sessions from one place.
+- You want to see, pause, and kill long-running agent sessions from one place.
 - You want each session sandboxed so two agents never edit the same file at the same time.
 - You want session history and per-run cost preserved across crashes.
 

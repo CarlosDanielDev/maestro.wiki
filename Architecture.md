@@ -39,7 +39,7 @@ A few subcommands (`run`, `dashboard`, `resume`) raise the ratatui TUI; the rest
 
 The session pool ([`src/session/pool.rs`](https://github.com/CarlosDanielDev/maestro/blob/main/src/session/pool.rs)) is the scheduler. It enforces a configurable cap on concurrent sessions, promotes queued sessions when slots free up, and respects the dependency graph drawn from `blocked-by:#N` labels and body references.
 
-Each promotion creates a new git worktree via [`GitWorktreeManager`](https://github.com/CarlosDanielDev/maestro/blob/main/src/session/worktree.rs) so two sessions can never write to the same checkout. The pool then spawns the `claude` CLI as a child process with `--output-format stream-json` and pipes stdout into the parser.
+Each promotion creates a new git worktree via [`GitWorktreeManager`](https://github.com/CarlosDanielDev/maestro/blob/main/src/session/worktree.rs) so two sessions can never write to the same checkout. The pool then spawns the configured agent provider as a child process (the `claude` CLI by default, or Codex/Qwen/OpenCode; Ollama and MiniMax stream over HTTP instead) and pipes its streamed output into the parser.
 
 The pool also exposes lifecycle hooks (`pause_all`, `resume_all`, `on_session_completed`) consumed by both the TUI key handlers and the headless `--once` / `--continuous` modes.
 

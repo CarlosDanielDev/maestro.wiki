@@ -2,7 +2,7 @@
 
 ## What it is
 
-Long Claude sessions accumulate context until they bump against the model's window. Maestro watches each session's reported context percentage and, when it crosses a configurable threshold, automatically spawns a continuation session ("forks") with a structured handoff prompt summarising the parent's state. The fork inherits the parent's worktree and issue, so work continues without losing the thread.
+Long agent sessions accumulate context until they bump against the model's window. Maestro watches each session's reported context percentage and, when it crosses a configurable threshold, automatically spawns a continuation session ("forks") with a structured handoff prompt summarising the parent's state. The fork inherits the parent's worktree and issue, so work continues without losing the thread.
 
 Two crates collaborate: [src/session/context_monitor.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/session/context_monitor.rs) tracks per-session context percentages and decides when to fire an overflow event, and [src/session/fork.rs](https://github.com/CarlosDanielDev/maestro/blob/main/src/session/fork.rs) builds the continuation `Session` and (optionally) compresses the handoff prompt via TurboQuant.
 

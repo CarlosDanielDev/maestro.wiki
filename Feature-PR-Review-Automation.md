@@ -2,7 +2,7 @@
 
 ## What it is
 
-Automated PR review pipeline. When a session opens a pull request — or you point maestro at an existing PR — it spawns a Claude review session, parses the structured report into a typed list of concerns, posts it back as a PR comment, and surfaces each concern in the TUI so you can accept or reject the suggested change without context-switching to the GitHub UI.
+Automated PR review pipeline. When a session opens a pull request — or you point maestro at an existing PR — it spawns an agent review session, parses the structured report into a typed list of concerns, posts it back as a PR comment, and surfaces each concern in the TUI so you can accept or reject the suggested change without context-switching to the GitHub UI.
 
 The review-comment format is a fenced ``` ```json maestro-review ... ``` ``` block whose schema lives at [`docs/api-contracts/review-comment.json`](https://github.com/CarlosDanielDev/maestro/blob/main/docs/api-contracts/review-comment.json). Any reviewer (Claude, a council role, or — eventually — another LLM) emits the same schema, so the TUI's parsing path is single-source.
 
